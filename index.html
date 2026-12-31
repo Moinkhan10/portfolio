@@ -49,6 +49,16 @@ section[id],footer[id]{scroll-margin-top:76px}
 @keyframes bar{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="fsui">
+/* the Full screen button lights up for a moment when the page appears; the end-of-page line about Esc */
+#fs.hi{animation:fshi 1.25s ease-out 1}
+@keyframes fshi{0%{background:var(--bg);box-shadow:0 0 0 0 rgba(255,198,26,.95);transform:scale(1)}14%{background:#FFD84D;box-shadow:0 0 0 0 rgba(255,198,26,.95);transform:scale(1.08)}72%{background:#FFD84D;box-shadow:0 0 0 13px rgba(255,198,26,0);transform:scale(1.08)}100%{background:var(--bg);box-shadow:0 0 0 13px rgba(255,198,26,0);transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#fs.hi{animation-name:fshi2}}
+@keyframes fshi2{14%,72%{background:#FFD84D}}
+.fs-esc{flex:0 0 100%;padding-top:8px;font-size:14px;color:#6B6B70}
+.fs-esc[hidden]{display:none}
+.fs-esc kbd{display:inline-block;margin:0 2px;padding:1px 7px 2px;border:1px solid #C9C9CE;border-bottom-width:2px;border-radius:6px;background:#FFFFFF;font:600 12px/1.5 'Inter',system-ui,sans-serif;color:#111113}
+</style>
 </head>
 <body id="top">
 <div class="ld" id="ld" aria-hidden="true"><i class="ld-fl a"></i><i class="ld-fl b"></i><svg class="ld-car" viewBox="0 0 460 200" role="presentation"><defs><radialGradient id="ldg" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".35" stop-color="#FFE873"/><stop offset=".75" stop-color="#FFC61A"/><stop offset="1" stop-color="#E39600"/></radialGradient><radialGradient id="ldh"><stop offset="0" stop-color="#FFE27A" stop-opacity=".8"/><stop offset=".45" stop-color="#FFC940" stop-opacity=".32"/><stop offset="1" stop-color="#FFC940" stop-opacity="0"/></radialGradient></defs><circle class="ld-halo" cx="110" cy="100" r="150" fill="url(#ldh)"/><circle class="ld-halo" cx="350" cy="100" r="150" fill="url(#ldh)"/><g class="ld-body"><rect x="188" y="60" width="84" height="80" rx="15" fill="#141416" stroke="#34343A" stroke-width="3"/><rect class="ld-bar" x="201" y="73" width="58" height="8" rx="4"/><rect class="ld-bar" x="201" y="88" width="58" height="8" rx="4"/><rect class="ld-bar" x="201" y="103" width="58" height="8" rx="4"/><rect class="ld-bar" x="201" y="118" width="58" height="8" rx="4"/></g><g transform="translate(110 100)"><circle class="ld-body" r="56" fill="#17171A" stroke="#34343A" stroke-width="5"/><circle class="ld-lamp" r="46" fill="url(#ldg)"/><circle class="ld-lamp" r="38" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/><ellipse class="ld-lamp" cx="-17" cy="-19" rx="9" ry="6" fill="#FFFFFF" transform="rotate(-35 -17 -19)"/></g><g transform="translate(350 100)"><circle class="ld-body" r="56" fill="#17171A" stroke="#34343A" stroke-width="5"/><circle class="ld-lamp" r="46" fill="url(#ldg)"/><circle class="ld-lamp" r="38" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/><ellipse class="ld-lamp" cx="-17" cy="-19" rx="9" ry="6" fill="#FFFFFF" transform="rotate(-35 -17 -19)"/></g></svg></div>
@@ -107,6 +117,7 @@ section[id],footer[id]{scroll-margin-top:76px}
 <a href="#reels">Reels</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" id="fs" class="pill" style="background: var(--bg); color: var(--fg); border: 1px solid var(--fg)">Full screen</button>
 <a href="#contact" class="pill" style="color: var(--bg) !important; background: var(--fg); border: 1px solid var(--fg)">Contact</a>
 </div>
 </nav>
@@ -1071,7 +1082,7 @@ your brand
 visible.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="mailto:moin.10kh@gmail.com" style="font-size: 17px; font-weight: 500; color: #FFFFFF; background: #111113; border-radius: 999px; padding: 15px 26px">moin.10kh@gmail.com</a>
-<a href="https://linkedin.com/in/moin-khan-531544347" style="font-size: 17px; font-weight: 500; border: 1px solid #111113; border-radius: 999px; padding: 14px 26px">LinkedIn ↗</a>
+<a href="https://linkedin.com/in/moin-khan-531544347" style="font-size: 17px; font-weight: 500; border: 1px solid #111113; border-radius: 999px; padding: 14px 26px">LinkedIn ↗</a> <span class="fs-esc" id="fsesc" hidden>Press <kbd>Esc</kbd> to exit full screen</span>
 </div>
 </div>
 <img class="fm-shop" id="fmshop" src="farm/shop2.webp" alt="A small red seed kiosk seen from the front: the farmer leans on the counter holding up a packet of sunflower seeds" width="1119" height="968" decoding="async">
@@ -1652,6 +1663,22 @@ visible.</h2>
     if ('IntersectionObserver' in window && !reduce) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); grow.forEach(function (g) { io.observe(g); }); }
     else grow.forEach(function (g) { g.classList.add('on'); });
   })();
+
+  // The line at the end of the page about leaving full screen: shown only while the page is in full screen.
+  var fsEsc = document.getElementById('fsesc');
+  if (fsEsc) {
+    var escSync = function () { fsEsc.hidden = !(document.fullscreenElement || document.webkitFullscreenElement); };
+    document.addEventListener('fullscreenchange', escSync); document.addEventListener('webkitfullscreenchange', escSync); escSync();
+  }
+  // When the page appears, the Full screen button lights up for about a second so people notice it.
+  var fsHi = document.getElementById('fs');
+  if (fsHi && document.documentElement.requestFullscreen) {
+    var fsShow = function () {
+      if (document.getElementById('ld')) { setTimeout(fsShow, 150); return; }
+      setTimeout(function () { if (fsHi.hidden) return; fsHi.classList.add('hi'); setTimeout(function () { fsHi.classList.remove('hi'); }, 1400); }, 450);
+    };
+    fsShow();
+  }
 
   // Full screen button (hidden if the browser refuses).
   var fs = document.getElementById('fs');
